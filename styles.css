@@ -1,0 +1,216 @@
+ header {
+
+   display: flex;
+ }
+
+ button {
+   border: none;
+   background-color: none;
+ }
+
+ h1 {
+   font-family: Montserrat;
+   font-weight: 500;
+   font-style: Medium;
+   font-size: 18px;
+   color: #392C72;
+
+ }
+
+ h2 {
+   font-family: Montserrat;
+   font-weight: 400;
+   font-style: Regular;
+   font-size: 16px;
+   color: #828282;
+ }
+
+
+ body {
+   display: flex;
+ }
+
+ nav {
+   font-family: Montserrat;
+   font-weight: 400;
+   font-style: Regular;
+   font-size: 16px;
+   margin: 30px;
+   width: 250px;
+   background-color: #ffffff;
+   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+   height: 100vh;
+   position: fixed;
+   top: 0;
+   left: 0;
+   padding: 20px 0;
+   box-sizing: border-box;
+   display: flex;
+   flex-direction: column;
+ }
+
+ /* Стилі для заголовка (логотипу) */
+ h1 {
+   font-size: 1.5rem;
+   color: #392C72;
+   /* Основний колір бренду */
+   margin: 0 20px 20px 20px;
+   padding-bottom: 20px;
+   border-bottom: 1px solid #e9ecef;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-weight: bold;
+ }
+
+ h1 svg {
+   vertical-align: middle;
+ }
+
+ nav ul {
+   list-style: none;
+   padding: 0;
+   margin: 0;
+   overflow-y: auto;
+   flex-grow: 1;
+   padding: 0 0 20px 0;
+   scrollbar-width: none;
+ }
+
+ nav div h2 {
+   font-size: 0.8rem;
+   color: #4F4F4F;
+   margin: 15px 20px 10px 20px;
+   text-transform: uppercase;
+   font-weight: bold;
+   letter-spacing: 0.5px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+ }
+
+ nav div h2+svg {
+   display: block;
+   margin: 0 20px 15px 20px;
+ }
+
+ nav ul li {
+   margin: 0;
+   padding: 0;
+ }
+
+ nav ul li a {
+   display: flex;
+   align-items: center;
+   padding: 10px 20px;
+   text-decoration: none;
+   color: #4F4F4F;
+   font-size: 1rem;
+   transition: background-color 0.2s, color 0.2s;
+   gap: 10px;
+ }
+
+ nav ul li a svg {
+   width: 26px;
+   height: 26px;
+   fill: #4F4F4F;
+   transition: fill 0.2s;
+ }
+
+ nav ul li a:hover {
+   background-color: #9E8CFCB2;
+   color: white;
+ }
+
+ nav ul li a:hover svg path {
+   fill: white;
+ }
+
+ main {
+   margin-left: 250px;
+   padding: 20px;
+   width: calc(100% - 250px);
+   box-sizing: border-box;
+ }
+
+ #state-start,
+ #state-end {
+   display: none;
+ }
+
+
+
+ #state-start:checked~#start {
+   display: block;
+ }
+
+ #state-start:checked~#end {
+   display: none;
+ }
+
+ #state-end:checked~#start {
+   display: none;
+ }
+
+ #state-end:checked~#end {
+   display: block;
+ }
+
+ .nav-button {
+   cursor: pointer;
+ }
+
+ /* Припустимо, що вся ваша навігація знаходиться в контейнері nav > ul */
+
+ /* 1. ПРАВИЛО МІНІМІЗАЦІЇ: Активується, коли активний #state-start (що відбувається при натисканні на кнопку "end") */
+ /* Цей стан робить навігацію вузькою і приховує текст */
+
+ #state-start:checked~li a,
+ /* Вибір посилань у списку */
+ #state-start:checked~header h1,
+ /* Приховуємо заголовок LightBoard */
+ #state-start:checked~.heading h2,
+ /* Приховуємо заголовок Apps */
+ #state-start:checked~.heading svg
+
+ /* Приховуємо декоративну лінію під Apps */
+   {
+   /* Ховаємо текст та інші елементи, залишаючи SVG */
+   display: none !important;
+   /* !important може знадобитися для перекриття існуючих стилів */
+ }
+
+
+ /* 2. СПЕЦІАЛЬНЕ ПРАВИЛО ДЛЯ ПОСИЛАНЬ LI > A */
+ /* Нам потрібно приховати лише текст "Dashboard", але не сам тег <a> */
+ #state-start:checked~li a {
+   /* Робимо a-тег вузьким, щоб він вміщував лише SVG */
+   width: fit-content;
+   padding: 0;
+   /* Видаляємо зайвий відступ */
+
+   /* Приховуємо текст: цей метод ефективний, коли SVG стоїть першим */
+   font-size: 0;
+ }
+
+ /* 3. ЗБЕРЕЖЕННЯ SVG: Важливо переконатися, що всі SVG залишаються видимими */
+ /* Ми скасовуємо правило font-size: 0 для SVG, які є частиною <a> */
+ #state-start:checked~li a svg {
+   display: block !important;
+   /* Переконуємося, що SVG видно */
+   font-size: initial;
+   /* Скасовуємо font-size: 0 */
+   margin: auto;
+   /* Можна центрувати іконку, якщо потрібно */
+ }
+
+
+ /* 4. ЗВУЖЕННЯ НАВІГАЦІЙНОЇ ПАНЕЛІ (якщо потрібно) */
+ #state-start:checked~* {
+   /* Додайте клас до вашої <nav> або <ul> для зміни загальної ширини */
+   /* ЦЕ ПРИКЛАД: якщо ви хочете звузити саму <nav> */
+   /* nav {
+        width: 60px;
+    }
+    */
+ }
